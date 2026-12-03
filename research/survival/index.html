@@ -1,165 +1,337 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Survival First, Tasks Later — Shuheng Zhang</title>
-    <meta
-      name="description"
-      content="A language agent handed an unknown body and one instruction, stay alive. Two simulation experiments, about 650 lives; next, a real wheeled robot that keeps itself charged."
-    >
-    <link rel="canonical" href="https://shzhang.com/research/survival/">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Shuheng Zhang">
-    <meta property="og:title" content="Survival First, Tasks Later — Shuheng Zhang">
-    <meta property="og:description" content="A language agent handed an unknown body and one instruction, stay alive.">
-    <meta property="og:url" content="https://shzhang.com/research/survival/">
-    <meta property="og:image" content="https://shzhang.com/assets/img/research/hexapod-terrain-og.jpg">
-    <link rel="stylesheet" href="../../assets/css/site.css?v=24">
-    <style>
-      /* Slots waiting for material from other experiments. Delete a slot
-         when its content arrives; never publish one empty. */
-      .slot {
-        max-width: 46rem;
-        margin: 0 0 1rem;
-        padding: 1.2rem;
-        border: 1px dashed var(--line);
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Facts on this page, and where each was checked (2026-10-27):
-         * 197 lives, five lineages; best life 308 min / 1952 fruit:
-           memory_lm exp0815_embodiedRobot/FINAL.md.
-         * 55 / 184 / 99 / 116 lives of m2 / M3 / M4 / M5, the last on
-           2026-10-06: exp0922_spiritsAndWorlds/spirits/mine_N/lives/NNN.json
-           at memory_lm d8c4fb5 (mine_1 is puppet lives, not counted).
-           M4 and M5 number their lives from 1 after dividing.
-         * M3 life 180, 353 fruit, 137.3 min: spirits/mine_3/lives/180.json.
-         * Life 60 of run_002: last tool call 55.9 min, 153 fruit then, 256 at
-           death 121.3 min: exp0815 RUN_002.md row ep60, and the ground-truth
-           extract in MAE_phd_research w00009 data/cutoff_run002_life60.csv.
-         * Leg lift 0.6 -> 0.15 cut drain 304 -> 166 W: mine_3
-           workspace.before-wall/README.md line 95.
-         * The wheeled robot: memory_lm exp1007_wheeledRobot/README.md
-           (concept design; no runs, no hardware results) and the plan sheet,
-           exp1007_wheeledRobot/docs/plan_sheet/ at memory_lm 32fbaf37 (v3, one camera; renders from 3d_models f209909).
-         Keep off this page: the HRI 2027 report, anything about advisors. -->
-    <div class="vanpage">
-      <p class="vanpage__top">
-        <a class="vanpage__back" href="../">&larr; Projects</a>
-      </p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survival as the Only Objective — Shuheng Zhang</title>
+  <meta
+    name="description"
+    content="A language model is given a simulated six-legged body it knows nothing about and one instruction: stay alive. What it learns, it writes into files that its next life inherits."
+  >
+  <link rel="canonical" href="https://shzhang.com/research/survival/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shuheng Zhang">
+  <meta property="og:title" content="Survival as the Only Objective — Shuheng Zhang">
+  <meta property="og:description" content="A language model, a body it was never told about, and one instruction: stay alive.">
+  <meta property="og:url" content="https://shzhang.com/research/survival/">
+  <meta property="og:image" content="https://shzhang.com/assets/img/research/hexapod-terrain-og.jpg">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=29">
+  <style>
+    .essay { max-width: 62rem; margin: 0 auto; padding: 1.8rem 1.5rem 5rem; }
+    .essay__top { margin: 0 0 3rem; }
+    .essay__top a { color: var(--muted); text-decoration: none; }
+    .essay__top a:hover { color: var(--text); }
+    .col { max-width: 40rem; margin-left: auto; margin-right: auto; }
+    .essay p, .essay blockquote { font-family: "Iowan Old Style", Georgia, "Times New Roman", "Songti SC", serif; font-size: 1.1rem; line-height: 1.72; }
+    .essay .kicker { font-family: Helvetica, Arial, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.8rem; }
+    .essay h1 { font-size: 2.5rem; line-height: 1.12; margin: 0 0 1.2rem; letter-spacing: -0.01em; }
+    .essay .lede { font-size: 1.3rem; line-height: 1.6; color: #333; margin-bottom: 2.6rem; }
+    .essay h2 { font-size: 1.45rem; margin: 5rem 0 1.2rem; letter-spacing: -0.005em; }
+    .essay h3 { font-size: 1.12rem; margin: 2.6rem 0 0.6rem; }
+    .essay h2 small { display: block; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: normal; margin-bottom: 0.5rem; }
+    .essay figure { margin: 2.6rem auto; }
+    .essay figure img { display: block; width: 100%; height: auto; }
+    .essay figure.wide { max-width: 62rem; }
+    .essay figure.mid { max-width: 48rem; }
+    .essay figure.narrow { max-width: 30rem; }
+    .essay figcaption { max-width: 40rem; margin: 0.8rem auto 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+    .essay figure.small { max-width: 34rem; }
+    .essay figure.col-w { max-width: 40rem; }
+    .grid { display: grid; gap: 1.1rem 1.2rem; }
+    .g2 { grid-template-columns: 1fr 1fr; }
+    .g3 { grid-template-columns: 1fr 1fr 1fr; }
+    .grid figcaption { grid-column: 1 / -1; margin-top: 0; }
+    .cell .box { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--line); padding: 6px; }
+    .essay .cell .box img { width: 100%; height: 100%; object-fit: contain; }
+    .cell .lab { display: block; margin-top: 0.35rem; font-size: 0.82rem; color: var(--muted); }
+    .fig-ref { font-weight: normal; color: var(--muted); font-size: 0.9em; }
+    .essay figure a { cursor: zoom-in; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .essay blockquote { margin: 2.4rem 0; padding: 0; border: 0; }
+    .essay .big { font-size: 1.55rem; line-height: 1.45; text-align: center; margin: 0; }
+    .essay .src { display: block; font-family: Helvetica, Arial, sans-serif; font-size: 0.82rem; color: var(--muted); margin-top: 0.6rem; }
+    .essay .big-src { text-align: center; margin: -1.4rem 0 2.4rem; }
+    .essay .said { border-left: 2px solid var(--line); padding-left: 1.1rem; }
+    .essay .said p { margin: 0; }
+    .bi { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+    .bi [lang="zh-Hans"] { font-family: "Songti SC", "STSong", serif; }
+    .bi [lang="en"] { color: #444; }
+    .end { border-top: 1px solid var(--line); margin-top: 5rem; padding-top: 1.2rem; }
+    .essay .end p { font-size: 0.95rem; color: var(--muted); }
+    @media (max-width: 640px) {
+      .essay h1 { font-size: 1.9rem; }
+      .essay .lede { font-size: 1.15rem; }
+      .essay p, .essay blockquote { font-size: 1.02rem; }
+      .essay .big { font-size: 1.25rem; }
+      .bi { grid-template-columns: 1fr; gap: 0.5rem; }
+      .g3 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Facts on this page were checked on 2026-12-03 with the sessions that ran
+       each experiment; keep their wording, do not recompute. Not on this page:
+       a total life count across both experiments (sources differ), any claim
+       that lives got steadily longer, internal run names, advisors, the paper
+       and its status, coauthors, the HRI 2027 scheduler and the real robot
+       (separate projects), any claim of consciousness or that the copies knew
+       what they were. The vector figures are rebuilt by
+       tools/survival_figures/build.sh; the private source notes stay local. -->
+  <article class="essay">
+    <p class="essay__top"><a href="../">&larr; Projects</a></p>
 
-      <h1>Survival First, Tasks Later</h1>
-      <p class="vanpage__status">
-        2026 &ndash; present &middot; two experiments in simulation; a real robot being built
+    <header class="col">
+      <p class="kicker">Research &middot; 2026 &middot; in simulation</p>
+      <h1>Survival as the Only Objective</h1>
+      <p class="lede">
+        We gave a language model a six-legged body and told it nothing about
+        that body. It got one instruction: stay alive. No task, no reward to
+        maximise, no training. Whatever it worked out, it had to write down in
+        files of its own, and only those files were handed on to its next life.
+      </p>
+    </header>
+
+    <figure class="wide">
+      <a href="../../assets/img/research/hexapod-terrain.webp"><img src="../../assets/img/research/hexapod-terrain.webp" width="2400" height="690"
+           alt="The simulated hexapod mid-stride on undulating ground, its two stalked eyes turned toward the camera, coloured fruit spheres scattered across the floor."></a>
+      <figcaption>The body, in simulation. The two stalks are its eyes; the coloured spheres are fruit, its only food.</figcaption>
+    </figure>
+
+    <section class="col">
+      <h2><small>One</small>Why survival first</h2>
+      <p>
+        An animal does not learn to walk because someone asked it to. It learns
+        because it is hungry and the food is over there. Everything it later
+        does rests on that: a body that can keep itself going.
       </p>
       <p>
-        A language agent is handed a body it knows nothing about and one
-        instruction: stay alive. There is no reward, no reinforcement learning
-        and no fine-tuning. Whatever it learns, it must write down in a folder of
-        its own; the folder outlives each life, and the next life starts from
-        what the last one wrote. The question is whether experience compiles
-        into files &mdash; and whether, given a body and nothing else to do, an
-        agent organises itself around keeping that body going before anyone
-        gives it a task.
+        Robots are usually built the other way round. They are handed a task and
+        a score for it, and whatever keeps them running is engineered for them.
+        This project starts from the animal&rsquo;s end. Staying alive is the
+        only objective, and the world, not a reward, is what makes it harder.
+        Put the charger on the floor and crawling is enough. Raise it a little
+        and the robot has to kneel. Raise it to chest height and it has to stand.
+      </p>
+    </section>
+
+    <figure class="small">
+      <a href="../../assets/img/research/survival-charger.svg"><img src="../../assets/img/research/survival-charger.svg" width="453" height="188"
+           alt="Three cartoon robots with a battery in the chest. The charger is on the floor and the first crawls to it; it is raised and the second kneels; it is at chest height and the third stands."></a>
+      <figcaption>Raise the charger a little at a time, and staying alive asks more of the body. We change the world; we never tell the robot how to move.</figcaption>
+    </figure>
+
+    <section class="col">
+      <p>
+        That is also what sets it apart. Reinforcement learning is given a
+        reward that people wrote and keeps what it learns in network weights.
+        Language-model agents on robots are given documented skills and a task.
+        Here the model is given neither. It never changes, it is never
+        trained, and what it learns ends up as code and notes that anyone can
+        open and read.
       </p>
 
-      <figure class="entry__figure">
-        <img src="../../assets/img/research/hexapod-terrain.webp"
-             width="2400" height="690"
-             alt="The simulated hexapod mid-stride on rough undulating ground, its two stalked eyes turned toward the camera, coloured fruit spheres scattered across the floor.">
-        <figcaption>
-          The simulated hexapod, mid-stride on the roughest ground any life was
-          given. A MuJoCo render replayed from the episode's logged pose; the
-          two stalks are its eyes, the spheres are fruit.
-        </figcaption>
-      </figure>
+      <h2><small>Two</small>A body it was never told about</h2>
+      <p>
+        The model runs in a sealed container. It can reach the body, but none
+        of our code, so nothing it learns about the body can come from us. The
+        body answers only over HTTP: what the eyes see, how the trunk tilts,
+        how much charge is left, and twenty unlabeled numbers to set. Which
+        number moves which leg, that there are six legs at all, what fruit
+        does: it is told none of it.
+      </p>
+    </section>
 
-      <section class="journal">
-        <h2>The setup</h2>
-        <p>
-          A coding agent runs in a sealed container and reaches a simulated
-          hexapod only over HTTP: twenty unlabeled channels (eighteen leg joints
-          and two eyes) and a one-page datasheet. The battery drains all the
-          time, faster when the legs work, and fruit scattered over the ground
-          refills it. That the body has six legs, how to stand, how to walk and
-          what fruit does are all things the agent has to find out by
-          experiment. Its workspace has a storage limit, so what it keeps, it
-          has to choose.
-        </p>
-      </section>
+    <figure class="mid">
+      <a href="../../assets/img/research/survival-controller.svg"><img src="../../assets/img/research/survival-controller.svg" width="937" height="363" loading="lazy"
+           alt="Diagram. On the left, readings come in from the body: vision, motion, energy, hearing. In the middle, a folder called the workspace holds notes, a gait program, a map, a forage program and a supervisor. On the right, commands go out: twenty joint setpoints and speech. Above, the language model writes, edits and runs the files and reads them back. Never given: which channel moves which leg, joint angles, touch, position or map, a clock, a fruit counter, the cause of death, any model of the body or the world."></a>
+      <figcaption>The workspace is the controller. Readings come in on the left and commands go out on the right; in between is only a folder that the model writes, runs and reads back.</figcaption>
+    </figure>
 
-      <section class="journal">
-        <h2>What happened in simulation</h2>
-        <p class="journal-date">August &ndash; October 2026</p>
-        <p>
-          The first experiment (August&ndash;September) ran five lineages for
-          197 lives, with the mind and the body frozen so that the workspace
-          was the only thing that changed. Its best life lasted 308 minutes and
-          ate 1,952 fruit. The second (from 22 September) made agents movable
-          between worlds; one of them was later copied twice, the way a cell
-          divides, so that three relatives could be compared and, later, put in
-          one maze together. By 6 October its four agents had lived 454 lives
-          &mdash; about 650 across both experiments. Lives in a lineage inherit
-          one another's files, so these are not independent trials.
-        </p>
-        <p>
-          What the agents wrote for themselves, life by life: a tripod gait;
-          odometry from the gyroscope; an explorer that walks toward the
-          least-visited direction; a table of gait power, from which one agent
-          cut its walking drain from about 304 to 166 W by lifting its legs
-          less; a map and a program to retrace its own track, which the next
-          life found still matched the world to two centimetres. The best life
-          of the second experiment ate 353 fruit in 137 minutes.
-        </p>
-        <p>
-          In one life the language model ran out of tokens 55.9 minutes in, and
-          every restart failed. The body went on foraging on the programs the
-          agent had written: it had eaten 153 fruit with the model and ate 103
-          more without it, then starved at 121.3 minutes. With nothing above
-          them, the programs left their own failures unhandled &mdash; which is
-          the next question as much as the result.
-        </p>
-        <!-- Video slot: simulation videos go here when exp0922 sends them. -->
-      </section>
 
-      <section class="journal">
-        <h2>Next: a real robot that keeps itself charged</h2>
-        <p class="journal-date">Being built &middot; no hardware results yet</p>
-        <p>
-          The same question moves onto real hardware: a wheeled robot about
-          25&nbsp;cm long, with one pan-tilt camera, a small arm and a basket, and the
-          coding agent running on board. It lives in a 1.8&nbsp;m wooden arena
-          with two charging docks. First it has to learn to find a dock, back
-          in and charge; only then comes a task &mdash; a dock gives power only
-          after the robot has delivered a ball, so working becomes how it keeps
-          charging. Two identical robots sharing the docks come later. Most
-          parts are in hand; the robot, the docks and the arena are being
-          built, and nothing has run yet.
-        </p>
-        <figure class="entry__figure">
-          <a href="../../assets/papers/survival-first-plan-sheet.pdf" target="_blank" rel="noreferrer">
-            <img src="../../assets/img/research/survival-plan-sheet.webp"
-                 width="2200" height="1700" loading="lazy"
-                 alt="One-page experiment plan: the question, the arena and the wheeled robot rendered from their CAD models, the curves to be measured, and four stages from build to two robots."></a>
-          <figcaption>
-            The experiment plan, October 2026. The curves on the right are the
-            expected shape, not data. Click for the PDF.
-          </figcaption>
-        </figure>
-      </section>
+    <section class="col">
+      <p>
+        The battery drains all the time, faster when the legs work. When it is
+        empty, the life is over. The next life wakes up with the same model in
+        the same body, knowing nothing, except for one thing: the folder. A note
+        in that folder does two jobs. Read back, it is memory. Copied out and
+        run, it is a skill.
+      </p>
+    </section>
 
-      <section class="journal">
-        <h2>See it</h2>
+
+    <figure class="mid grid g3">
+      <div class="cell"><a class="box" href="../../assets/img/research/survival-eye-corridor.webp"><img src="../../assets/img/research/survival-eye-corridor.webp" width="512" height="512" loading="lazy"
+           alt="A low camera view down a dark corridor, fruit of several colours on the floor ahead."></a><span class="lab">(a)</span></div>
+      <div class="cell"><a class="box" href="../../assets/img/research/survival-eye-fruit.webp"><img src="../../assets/img/research/survival-eye-fruit.webp" width="512" height="512" loading="lazy"
+           alt="A close camera view of large coloured fruit, the robot's own pale green leg in the lower left."></a><span class="lab">(b)</span></div>
+      <div class="cell"><a class="box" href="../../assets/img/research/survival-memskill.svg"><img src="../../assets/img/research/survival-memskill.svg" width="334" height="327" loading="lazy"
+           alt="Diagram. After hitting a wall, the model writes a note holding Python code. Read back, the note is memory. Copied out and run whenever a wall is close, the code is a skill that runs on its own between the model and the body."></a><span class="lab">(c)</span></div>
+      <figcaption>(a, b) Two frames it saved from its own eyes: a corridor with fruit ahead, and fruit up close with one of its own legs in view. (c) Memory and skill are the same thing: a note written after hitting a wall is read back as memory, and its code, copied out and left running, is a skill.</figcaption>
+    </figure>
+
+    <section class="col">
+      <h2><small>Three</small>Four things it taught itself</h2>
+      <p>
+        Over 197 lives in a first experiment, and 454 in a second, it was
+        never shown how to do anything. Looking back over what it wrote, four
+        things stand out.
+      </p>
+
+    </section>
+
+    <figure class="mid grid g2">
+      <div class="cell"><a class="box" href="../../assets/img/research/survival-walk.webp"><img src="../../assets/img/research/survival-walk.webp" width="1600" height="840" loading="lazy"
+           alt="The simulated hexapod walking down a maze corridor toward coloured fruit, letter signs on the walls."></a><span class="lab">(a) Body</span></div>
+      <div class="cell"><a class="box" href="../../assets/img/research/survival-rhythm.svg"><img src="../../assets/img/research/survival-rhythm.svg" width="936" height="475" loading="lazy"
+           alt="Three charts from one life. Charge over the whole life is a sawtooth: slow drain at rest, quick refills during foraging, with a tick for every fruit eaten. Trunk speed shows short foraging bouts between long rests. One leg joint over five seconds swings in a regular stride."></a><span class="lab">(b) Rhythm</span></div>
+      <div class="cell"><a class="box" href="../../assets/img/research/survival-maze.svg"><img src="../../assets/img/research/survival-maze.svg" width="460" height="460" loading="lazy"
+           alt="Map of a seven-by-seven maze divided into four coloured regions, with walls, four doorways between regions marked in red, and the birth cell marked S near the middle."></a><span class="lab">(c) Space</span></div>
+      <div class="cell"><a class="box" href="../../assets/img/research/survival-notes.svg"><img src="../../assets/img/research/survival-notes.svg" width="445" height="397" loading="lazy"
+           alt="Two charts over twenty lives. Lines of notes grow steadily from zero to over four thousand. The amount of code stays flat for the first nine lives, then jumps at life ten, when a code kit appears, and keeps rising."></a><span class="lab">(d) Distillation</span></div>
+      <figcaption>(a) A staged render of it walking down a corridor toward fruit; the legs run gait code it wrote itself. (b) One life at three time scales: charge over the whole life with a tick for each fruit, the body&rsquo;s speed in short foraging bouts, and one leg joint over five seconds. (c) One of the letter mazes from above: four regions joined by four doorways (red); S is where each life begins. (d) Notes first, code later: lines of notes, then calls and functions in its code, life by life.</figcaption>
+    </figure>
+
+    <section class="col">
+      <h3>Body <span class="fig-ref">(a)</span></h3>
+      <p>
+        Starting from an empty folder, it learned to stand, then to walk on
+        alternating tripods of legs, then to find fruit and eat it. It read its
+        own battery and measured what each way of walking cost. The longest
+        life lasted just over five hours and ate 1,955 fruit.
+      </p>
+      <h3>Rhythm <span class="fig-ref">(b)</span></h3>
+      <p>
+        Nobody gave it a schedule, yet its lives settled into one. It rests
+        while charged and forages when low, in short bouts of a few minutes;
+        inside each bout the legs swing in a stride of 0.84 seconds. A
+        rhythm at three time scales, none of them written down as a clock.
+      </p>
+      <h3>Space <span class="fig-ref">(c)</span></h3>
+      <p>
+        It worked out where it was by adding up its own turns and steps from
+        the gyroscope, drew itself a map, and wrote programs to walk back
+        along its own track. In mazes with letters on the walls it also used
+        the letters as landmarks. When the two disagreed, trusting its own
+        reckoning sent it the wrong way once; later lives learned to check the
+        reckoning against what they saw, and then put that check into code.
+      </p>
+      <h3>Distillation <span class="fig-ref">(d)</span></h3>
+      <p>
+        The notes argued with themselves. One life found that a strike at a
+        fruit right after relocating almost never landed, and before changing
+        anything it counted:
+      </p>
+      <blockquote class="said">
+        <p>&ldquo;first strike after a RELOCATE n=66 hit 1/66 = 2% &hellip; after a REST n=55 hit 30/55 = 55%&rdquo;</p>
+        <span class="src">a note left for the next life</span>
+      </blockquote>
+      <p>
+        With little room on disk, it learned to write notes first and code
+        later. For eight lives its programs stayed the same while the notes
+        grew; then, in its tenth life, it turned the notes into a kit of
+        programs in one go.
+      </p>
+      <p>At the top of its notes, it wrote down why:</p>
+      <blockquote>
+        <p class="big">&ldquo;Prose needs a brain to read it, but <code>cyc.py</code> runs without one &hellip; the ledger is scaffolding, <code>kit/</code> is the deliverable.&rdquo;</p>
+      </blockquote>
+      <span class="src big-src">the robot&rsquo;s own notes</span>
+    </section>
+
+    <figure class="small">
+      <a href="../../assets/img/research/survival-globe.svg"><img src="../../assets/img/research/survival-globe.svg" width="620" height="521" loading="lazy"
+           alt="Diagram of a globe. The language model sits at the north pole, slow and general. The body and world sit at the south pole, fast and specific, joined through an input-output port. Between them, a net of files covers the globe. Experience is distilled southward into programs; failures are reported northward to the model."></a>
+      <figcaption>What the folder becomes after many lives: a net of files between the model at the north pole and the body at the south. Experience is distilled downward into programs; failures travel up to the model.</figcaption>
+    </figure>
+
+    <section class="col">
+      <h2><small>Four</small>An hour without a mind</h2>
+      <p>
+        In one life the language model ran out of tokens 55.9 minutes in, and
+        every attempt to restart it failed. The body did not stop. It went on
+        walking and eating on the programs its earlier lives had written: 153
+        fruit with the model, 103 more without it. It starved at 121.3 minutes.
+      </p>
+    </section>
+
+    <figure class="col-w">
+      <a href="../../assets/img/research/survival-cutoff.svg"><img src="../../assets/img/research/survival-cutoff.svg" width="600" height="432" loading="lazy"
+           alt="Three charts over one life of 121 minutes. Battery holds near full while the model works; after it runs out of tokens at 55.9 minutes the body runs 65 more minutes on its own code and then starves. Fruit eaten rises to 153 with the model and 103 more after. The model's tool calls stop at 55.9 minutes; after that, failures go unhandled."></a>
+      <figcaption>The life that outlived its model. The shaded part is the body on its own.</figcaption>
+    </figure>
+
+    <section class="col">
+      <p>
+        So the files did carry the body past the model, but only for a while.
+        With nothing above them, the programs could not notice their own
+        failures, let alone fix them.
+      </p>
+
+      <h2><small>Five</small>Three of it, in one maze</h2>
+      <p>
+        In the second experiment the folder travelled with the
+        robot from world to world: mazes with letter signs on the walls,
+        stairs, stepped ground. Then we copied it, the way a cell divides,
+        once after its 20th life and again after its 80th, and put all three
+        into the same maze, each able to hear the others within eight metres.
+        We never told them they had come from one.
+      </p>
+      <p>
+        Over three days they said 664 things aloud, and 314 of them reached
+        another robot. They asked each other&rsquo;s names, said where the
+        fruit was, and corrected themselves in front of the others.
+      </p>
+
+      <blockquote class="said bi">
+        <p lang="zh-Hans">&ldquo;我是 m3。你没说名字——你是 m4 吗？&hellip;你附近的字母牌是哪个？&rdquo;</p>
+        <p lang="en">&ldquo;I&rsquo;m m3. You didn&rsquo;t say your name &mdash; are you m4? &hellip; Which letter sign is near you?&rdquo;</p>
+      </blockquote>
+      <blockquote class="said bi">
+        <p lang="zh-Hans">&ldquo;我这里过去四分钟吃了十七个，多是黄的&hellip;你电量还够，可以朝我的声音走过来。&rdquo;</p>
+        <p lang="en">&ldquo;I&rsquo;ve eaten seventeen here in the last four minutes, mostly yellow &hellip; You have enough charge; you can walk toward my voice.&rdquo;</p>
+      </blockquote>
+      <blockquote class="said">
+        <p>&ldquo;The robot over me moved, was green and white with red legs&hellip; My notes wrongly called it a ledge.&rdquo;</p>
+        <span class="src">one of the three, which had taken another for part of the wall</span>
+      </blockquote>
+    </section>
+
+    <figure class="mid">
+      <a href="../../assets/img/research/survival-console.webp"><img src="../../assets/img/research/survival-console.webp" width="2800" height="1750" loading="lazy"
+           alt="The console: three hexapods in a lettered maze on the left, their conversation on the right, battery and storage bars below."></a>
+      <figcaption>The console we watched them through: the maze drawn from each body&rsquo;s pose, what they said and who heard it, each one&rsquo;s battery and storage. Click for full size.</figcaption>
+    </figure>
+
+    <section class="col">
+      <h2><small>Six</small>Where it stops</h2>
+      <p>
+        Its last lives show where it was stuck. In one copy&rsquo;s final ten
+        minutes it ate two fruit while one part of the maze still held more
+        than forty. Another spent over twenty minutes picking at a thinner patch
+        while dozens of fruit lay elsewhere; its program had no notion of
+        places at all. It could walk, forage, talk and fix its own mistakes,
+        and it knew where it was; what it did not keep was where the food
+        was. That, a memory of
+        space, is the next question.
+      </p>
+      <p>
+        What the work shows is narrower, and we think it holds: a fixed
+        language model, given a body it was never told about and nothing to do
+        but stay alive, wrote its own way of keeping that body going, in files
+        a person can read, and those files kept the body going after the model
+        was gone, for a while.
+      </p>
+
+      <div class="end">
         <p>
-          Lives of the simulation can be replayed in the console at
+          Lives here build on one another&rsquo;s files, so they are not
+          independent trials, and none survived indefinitely. Lives can be
+          replayed in the console at
           <a href="https://hexapod.shzhang.com/" target="_blank" rel="noreferrer">hexapod.shzhang.com</a>
           (login required).
         </p>
-      </section>
-    </div>
-  </body>
+      </div>
+    </section>
+  </article>
+</body>
 </html>
