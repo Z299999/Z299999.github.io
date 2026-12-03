@@ -524,3 +524,60 @@ body.gallery-wide .content {
     flex: none;
   }
 }
+
+/* Writing: the Poems link closes the panel, set off like a subsection */
+.panel h3.subhead {
+  margin: 3rem 0 0.2rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.25rem;
+}
+
+.panel p.subhead__meta {
+  margin: 0.4rem 0 0.2rem;
+}
+
+/* Poems page (/writing/poems/): classical Chinese verse in a Song face, line
+   breaks as written; the notes smaller and quieter, Chinese first, then
+   English, told apart by type alone (no "注" label). */
+.poem {
+  margin: 2.8rem 0;
+}
+
+.poem h2,
+.poem__body {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC",
+    serif;
+}
+
+.poem h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+}
+
+.vanpage .poem__meta {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.vanpage .poem__body {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+
+.vanpage .poem__note {
+  max-width: 38rem;
+  margin: 0.3rem 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.9;
+}
+
+.vanpage .poem__note[lang="en"] {
+  line-height: 1.6;
+}
