@@ -606,8 +606,20 @@ body.gallery-wide .content {
 }
 
 .stills__grid {
-  max-width: var(--content-width);
   margin: -0.4rem 0 2.4rem;
+}
+
+/* JS sets the grid's width to the whole content column and each frame's
+   width so a row fills it at one height (gallery.js, layoutRows). */
+.stills__grid.js-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stills__grid.js-rows .photo {
+  flex: none;
+  margin: 0;
 }
 
 .stills__grid[hidden] {

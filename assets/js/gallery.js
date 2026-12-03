@@ -5,8 +5,41 @@
   const TARGET = 340; // approximate column width in px
   let grids = [];
 
+  // A film's stills: justified rows (every frame in a row the same height,
+  // the row filling the width) across the whole content column, not just the
+  // text measure, so a wide window shows three or four to a row.
+  const ROW_TARGET = 440; // approximate frame width in px
+  const layoutRows = (g) => {
+    const grid = g.grid;
+    const content = grid.closest(".content");
+    if (content) {
+      const pad = parseFloat(getComputedStyle(content).paddingRight) || 0;
+      const left = grid.getBoundingClientRect().left;
+      grid.style.width = Math.max(0, document.documentElement.clientWidth - left - pad) + "px";
+    }
+    const width = grid.clientWidth;
+    if (!width) return; // folded: lay out when it opens
+    const n = Math.max(1, Math.round(width / ROW_TARGET));
+    const ratio = (f) => {
+      const img = f.querySelector("img");
+      return (parseInt(img.getAttribute("width"), 10) || 1) /
+             (parseInt(img.getAttribute("height"), 10) || 1);
+    };
+    let rowH = 0;
+    for (let i = 0; i < g.figures.length; i += n) {
+      const row = g.figures.slice(i, i + n);
+      const sum = row.reduce((a, f) => a + ratio(f), 0);
+      // a short last row keeps the full rows' height instead of stretching
+      const h = row.length === n || !rowH ? (width - GAP * (n - 1)) / (row.length === n ? sum : sum * n / row.length) : rowH;
+      if (row.length === n) rowH = h;
+      row.forEach((f) => { f.style.width = Math.floor(h * ratio(f)) + "px"; });
+    }
+    grid.classList.add("js-rows");
+  };
+
   const layoutGrid = (g) => {
     if (!g.figures.length) return;
+    if (g.grid.classList.contains("stills__grid")) return layoutRows(g);
     const width = g.grid.clientWidth;
     if (!width) return; // hidden — lay out once its container becomes visible
     const n = Math.max(1, Math.round(width / TARGET));
