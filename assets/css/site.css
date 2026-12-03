@@ -581,3 +581,35 @@ body.gallery-wide .content {
 .vanpage .poem__note[lang="en"] {
   line-height: 1.6;
 }
+
+/* Film stills: folded behind a toggle in the film's links row (styled as one
+   more link), opened below the entry on the page's own ground; the grid and
+   the lightbox are the Photography ones. */
+.stills-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.stills-toggle::before {
+  display: inline-block;
+  content: "\25b8\00a0";
+  text-decoration: none;
+}
+
+.stills-toggle[aria-expanded="true"]::before {
+  content: "\25be\00a0";
+}
+
+.stills__grid {
+  max-width: var(--content-width);
+  margin: -0.4rem 0 2.4rem;
+}
+
+.stills__grid[hidden] {
+  display: none;
+}

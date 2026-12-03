@@ -42,6 +42,19 @@
     }));
     relayout();
 
+    // A film's stills fold behind a toggle in its links row; a folded grid
+    // has no width, so lay it out when it opens.
+    document.querySelectorAll(".stills-toggle").forEach((b) => {
+      const grid = document.getElementById(b.getAttribute("aria-controls"));
+      if (!grid) return;
+      b.addEventListener("click", () => {
+        const open = grid.hidden;
+        grid.hidden = !open;
+        b.setAttribute("aria-expanded", String(open));
+        if (open) relayout();
+      });
+    });
+
     let resizeTimer;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
