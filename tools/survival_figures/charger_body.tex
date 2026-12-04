@@ -52,6 +52,27 @@
     \pic at (1.57,1.71) {rhead};
     \node[lab, anchor=north] at (1.45,-0.15) {stand};
   \end{scope}
+  % 4: the charger opens only after the dishes are washed
+  \begin{scope}[shift={(10.35,0)}]
+    \room{1.5}
+    \draw[line width=0.7pt, fill=black!8] (1.75,0) rectangle (2.55,0.95);
+    \draw[line width=0.6pt, fill=white] (1.88,0.95) -- (1.94,0.78) -- (2.34,0.78) -- (2.4,0.95);
+    \draw[black!70, line width=1.2pt, line cap=round] (2.47,0.95) -- (2.47,1.17) -- (2.27,1.17) -- (2.27,1.09);
+    \draw[line width=0.6pt] (2.1,1.6) rectangle (2.21,1.69);
+    \draw[line width=0.6pt] (2.122,1.69) arc[start angle=180, end angle=0, radius=0.033];
+    \draw[limbb] (1.35,0.88) -- (1.38,0.46) -- (1.35,0.05) -- (1.5,0.05);
+    \draw[limbb] (1.25,1.44) -- (1.45,1.2) -- (1.78,1.08);
+    \draw[shell] (1.1,0.85) rectangle (1.5,1.5);
+    \pic at (1.3,1.18) {rbat};
+    \draw[limb] (1.25,0.88) -- (1.28,0.46) -- (1.25,0.05) -- (1.4,0.05);
+    \draw[limb] (1.37,1.42) -- (1.62,1.2) -- (1.86,1.1);
+    \draw[line width=0.7pt, fill=white, rotate around={-25:(2.0,1.07)}] (2.0,1.07) ellipse (0.16 and 0.05);
+    \pic at (1.32,1.71) {rhead};
+    \node[lab, anchor=north] at (1.45,-0.15) {dishes first};
+  \end{scope}
+  % survival first and tasks later, under the rooms
   \draw[decorate, decoration={brace, mirror, amplitude=4pt}, black!70] (0.2,-0.95) -- (9.65,-0.95);
   \node[lab, anchor=north] at (4.93,-1.12) {\textbf{survival first}: raise the charger a little at a time};
+  \draw[decorate, decoration={brace, mirror, amplitude=4pt}, black!70] (10.55,-0.95) -- (13.1,-0.95);
+  \node[lab, anchor=north] at (11.83,-1.12) {\textbf{tasks later}:\\ work earns charge};
 \end{tikzpicture}
