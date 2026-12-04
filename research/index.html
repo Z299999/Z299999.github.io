@@ -124,7 +124,7 @@
             </tr>
             <tr>
               <td>2026-09</td>
-              <td><a href="/research/" data-panel="research">Hexapod &mdash; Survival Is the Only Task</a> and
+              <td><a href="/research/" data-panel="research" data-entry="hexapod">Hexapod &mdash; Survival as the Only Objective</a> and
                 <a href="/research/" data-panel="research">Longview</a>
                 are running live.</td>
             </tr>
@@ -218,15 +218,12 @@
                * A figure is a sample of the real thing, not an illustration of
                  it: a real render, a real capture, a real plot from the run. -->
           <div class="entries">
-            <div class="entry">
+            <div class="entry" id="hexapod">
               <h3>Hexapod &mdash; Survival as the Only Objective<a
                   class="entry__paper"
-                  href="https://hexapod.shzhang.com/"
-                  target="_blank" rel="noreferrer">Open console &rarr;</a></h3>
+                  href="/research/survival/">Project page &rarr;</a></h3>
               <p class="meta">
-                Embodied-agent experiment &middot; 2026 &middot;
-                console at hexapod.shzhang.com (login required) &middot;
-                <a href="/research/survival/">project page &rarr;</a>
+                Embodied-agent experiment &middot; 2026
               </p>
               <p>
                 A language agent is sealed in a container and handed a body it
@@ -238,13 +235,15 @@
                 workspace persists after it dies, so each new instance inherits
                 whatever the last one wrote down; the question is whether
                 experience compiles into files.
+                <a href="https://hexapod.shzhang.com/" target="_blank"
+                  rel="noreferrer">Open console &rarr;</a> (login required)
               </p>
               <figure class="entry__figure">
                 <img class="entry__img" src="/assets/img/research/hexapod-terrain.webp"
                      width="2400" height="690" loading="eager"
                      alt="The simulated hexapod mid-stride on rough undulating ground, its two stalked eyes turned toward the camera, coloured fruit spheres scattered across the floor.">
                 <figcaption>
-                  Run 3, life 22, mid-stride on the roughest ground any life
+                  One life mid-stride on the roughest ground any life
                   was given. A MuJoCo render replayed from the episode's ground
                   truth: the pose is logged, only the camera chosen. The two
                   stalks are its eyes.

@@ -18,6 +18,11 @@ index.html stays the only source. Re-run this after editing it:
     python3 tools/build_pages.py
 
 build_gallery.py calls it for you whenever it rewrites index.html.
+
+It also keeps links that name a project in step with the project itself: a
+link marked data-entry="X" (in News, say) gets the title of the entry
+<div class="entry" id="X">, written back into index.html. Rename a project in
+its entry and every such link follows on the next run.
 """
 import os
 import re
@@ -93,8 +98,28 @@ def absolutize(html):
     return re.sub(r'\b(href|src)="(?!(?:https?:|/|#|mailto:))', r'\1="/', html)
 
 
+def sync_entry_titles(src):
+    """Copy each project entry's title into every <a data-entry="id"> link."""
+    titles = {}
+    for m in re.finditer(r'<div class="entry" id="([\w-]+)">\s*<h3>(.*?)(?:<a\b|</h3>)', src, re.DOTALL):
+        titles[m.group(1)] = " ".join(m.group(2).split())
+
+    def fill(m):
+        eid = m.group(2)
+        if eid not in titles:
+            raise SystemExit(f'data-entry="{eid}" names no <div class="entry" id="{eid}">')
+        return m.group(1) + titles[eid] + "</a>"
+    return re.sub(r'(<a\b[^>]*\bdata-entry="([\w-]+)"[^>]*>).*?</a>', fill, src, flags=re.DOTALL)
+
+
 def build(quiet=False):
     src = open(INDEX, encoding="utf-8").read()
+    synced = sync_entry_titles(src)
+    if synced != src:
+        open(INDEX, "w", encoding="utf-8").write(synced)
+        src = synced
+        if not quiet:
+            print("synced project titles into index.html")
     if START not in src or END not in src:
         raise SystemExit("index.html has no PAGE META START/END markers")
 

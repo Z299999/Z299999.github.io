@@ -30,6 +30,10 @@ The owner's house rules for everything under `~/Documents` are in
   `assets/js/site.js` switches panels in place (pushState to the real path;
   old `/#research` links still work). `<base href="/">` in `index.html` is
   load-bearing: without it, lazy images break after an in-page switch.
+- **Project names are written once.** A link that names a project (in News,
+  say) carries `data-entry="id"` and its entry is `<div class="entry"
+  id="id">`; `build_pages.py` copies the entry's `<h3>` title into the link.
+  Rename a project in its entry only, then rebuild.
 - **Galleries** (Photography, Life, Van): `tools/build_gallery.py add --gallery
   {photography|life|vanlife} <originals…>` then it rebuilds the markup. Stable
   ids (`p0170.jpg`, `l0058.jpg`, `v0129.jpg`) are never renamed; order comes
