@@ -68,6 +68,9 @@ The owner's house rules for everything under `~/Documents` are in
   `~/Documents/Github/eie4512-panorama-from-video`, tidied from the co-author's
   `thiefCat/EIE4512_pano_proj`; the OneDrive copy of that original is untouched
   on purpose). Unhide only when the owner says so; `TODO.md` has the steps.
+- The Research entry *Hierarchical Feature-Based Synthesis of a Brain Module*
+  (Oxford network science, 2025, the fly connectome) is hidden the same way,
+  at the owner's word on 2026-12-05. Unhide only when the owner says so.
 - Everything else pending is in `TODO.md`, each with its trigger.
 
 ## Working with the owner
