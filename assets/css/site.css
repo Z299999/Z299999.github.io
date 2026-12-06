@@ -331,6 +331,11 @@ img.film__poster {
   opacity: 1;
 }
 
+/* Photography also carries the capture month (data-month, from the manifest) */
+.photo[data-month]::after {
+  content: attr(data-id) " \00b7  " attr(data-month);
+}
+
 /* Any gallery panel breaks out to full width */
 body.gallery-wide .content {
   width: 100%;

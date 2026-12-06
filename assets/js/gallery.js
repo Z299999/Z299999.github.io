@@ -121,7 +121,9 @@
       lbImg.src = photos[i].src;
       if (lbImg.complete && lbImg.naturalWidth) markWide();
       const m = photos[i].getAttribute("src").match(/([a-z]\d+)\.jpg/i);
-      if (caption) caption.textContent = m ? m[1] : "";
+      const fig = photos[i].closest("figure");
+      const month = fig ? fig.dataset.month : "";
+      if (caption) caption.textContent = (m ? m[1] : "") + (month ? " \u00b7 " + month : "");
       box.scrollLeft = 0;
       box.hidden = false;
     };

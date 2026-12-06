@@ -47,14 +47,15 @@ INDEX = os.path.join(REPO, "index.html")
 GALLERIES = {
     "photography": {"dir": "assets/img/photography", "src": "assets/img/photography",
                     "manifest": "tools/gallery.json", "prefix": "p",
-                    "page": "index.html", "order": "desc"},
+                    "page": "index.html", "order": "desc", "show_month": True},
     "life": {"dir": "assets/img/life", "src": "assets/img/life",
              "manifest": "tools/life.json", "prefix": "l",
-             "page": "index.html", "order": "desc"},
+             "page": "index.html", "order": "desc", "show_month": True},
     # Van build — its grid lives on the standalone /van/ page (not the homepage)
     "vanlife": {"dir": "assets/img/vanlife", "src": "../assets/img/vanlife",
                 "manifest": "tools/vanlife.json", "prefix": "v",
-                "page": "van/index.html", "order": "desc", "dedup": False},
+                "page": "van/index.html", "order": "desc", "dedup": False,
+                "show_month": True},
 }
 
 LONG_EDGE = 1800
@@ -185,11 +186,23 @@ def finalize(name):
 
     json.dump([entry(e) for e in entries], open(manifest_path(name), "w"), ensure_ascii=False, indent=2)
 
+    def month(e):
+        # A date with fractional seconds is not a camera's: it is a file time or
+        # one spread between known photos when the manifest was first built
+        # (2026-06), good for order only. Show the month only for real ones.
+        d = e["date"]
+        if not g.get("show_month") or "." in d:
+            return ""
+        return datetime.strptime(d[:7], "%Y-%m").strftime("%b %Y")
+
     def fig(e):
         vid = e["file"][:-4]
-        return (f'            <figure class="photo" data-id="{vid}"><img src="{g["src"]}/{e["file"]}" '
+        mo = month(e)
+        extra = f' data-month="{mo}"' if mo else ""
+        label = f"{vid} · {mo}" if mo else vid
+        return (f'            <figure class="photo" data-id="{vid}"{extra}><img src="{g["src"]}/{e["file"]}" '
                 f'width="{e["w"]}" height="{e["h"]}" loading="lazy" '
-                f'alt="{vid}" title="{vid}"></figure>')
+                f'alt="{vid}" title="{label}"></figure>')
 
     page = os.path.join(REPO, g["page"])
     html = open(page).read()
