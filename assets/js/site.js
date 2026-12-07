@@ -7,12 +7,18 @@
 // it, and the old /#research links still open the right panel (and are then
 // rewritten to the real path).
 // One visit = one small note to hit.shzhang.com (the owner's private visitor log):
-// the path and where the visitor came from. Sent on load and on every panel switch.
+// the path, where the visitor came from, and the device's time zone and language
+// (a VPN changes the address, not these). Sent on load and on every panel switch.
 // Only from the live site, never from a local preview.
 const hit = () => {
   if (!/(^|\.)shzhang\.com$/.test(location.hostname) || !navigator.sendBeacon) return;
   navigator.sendBeacon("https://hit.shzhang.com/h",
-    JSON.stringify({ p: location.pathname, r: document.referrer }));
+    JSON.stringify({
+      p: location.pathname,
+      r: document.referrer,
+      tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+      lang: navigator.language || "",
+    }));
 };
 hit();
 
