@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Survival First, Tasks Later</title>
+<!-- Anonymous by construction: no names, affiliations, domains, dates, clock times or model ids
+     anywhere in this folder. Every path is relative, so moving the page is a plain copy.
+     TEXT marks a line hri2027 writes; MEDIA marks a file exp1116 renders. -->
+<style>
+  :root { --ink:#222; --muted:#666; --line:#ddd; --accent:#c2185b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#fff; }
+  main { max-width:1080px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:2.1rem; margin:0 0 6px; }
+  h2 { font-size:1.3rem; margin:56px 0 12px; border-top:1px solid var(--line); padding-top:24px; }
+  .claim { font-size:1.15rem; color:var(--muted); margin:0 0 24px; }
+  figure { margin:0; }
+  img, video { width:100%; display:block; border-radius:6px; background:#eee; }
+  figcaption, .t { color:var(--muted); font-size:.92rem; }
+  /* the path map with clickable key frames: hotspots are placed in % of the image */
+  .map { position:relative; }
+  .map a { position:absolute; width:2.6%; aspect-ratio:1; transform:translate(-50%,-50%);
+           border-radius:50%; border:2px solid var(--accent); background:rgba(194,24,91,.12); }
+  .map a:hover { background:rgba(194,24,91,.35); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .frame { display:grid; grid-template-columns:2fr 1fr; gap:20px; align-items:start; margin:28px 0; scroll-margin-top:16px; }
+  .frame h3 { margin:0 0 4px; font-size:1.05rem; }
+  .num { display:inline-block; min-width:1.6em; color:var(--accent); font-weight:700; }
+  table { border-collapse:collapse; width:100%; font-size:.92rem; }
+  td, th { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
+  .words { margin:10px 0 0; padding:0; list-style:none; border-left:3px solid var(--line); }
+  .words li { margin:0 0 8px; padding-left:12px; font-size:.9rem; color:var(--ink); }
+  .words li::before { content:"“"; color:var(--muted); }
+  .words li::after { content:"”"; color:var(--muted); }
+  details summary { cursor:pointer; color:var(--accent); font-size:.92rem; margin-top:8px; }
+  .pending { aspect-ratio:16/9; border-radius:6px; background:#f3f3f3; color:var(--muted);
+             display:flex; align-items:center; justify-content:center; font-size:.9rem; }
+  @media (max-width:800px) { .grid2, .grid3, .frame { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+
+<!-- 1. Top -->
+<h1>Survival First, Tasks Later</h1>
+<p class="claim">Robots whose only standing goal is to stay alive first learn to keep themselves charged, then take up tasks once tasks are the way to earn charge.</p>
+<figure class="map">
+  <img src="media/fig_path.png" alt="Path map: the robots' first successes over robot time">
+  <!-- hotspot centres in % of fig_path.png, from the paper's fig_path_hotspots.json -->
+  <a href="#k1" style="left:53.93%;top:25.0%" aria-label="Key frame 1"></a>
+  <a href="#k2" style="left:59.23%;top:25.0%" aria-label="Key frame 2"></a>
+  <a href="#k3" style="left:62.06%;top:51.93%" aria-label="Key frame 3"></a>
+  <a href="#k4" style="left:62.3%;top:60.68%" aria-label="Key frame 4"></a>
+  <a href="#k5" style="left:73.75%;top:51.93%" aria-label="Key frame 5"></a>
+  <a href="#k6" style="left:75.61%;top:60.68%" aria-label="Key frame 6"></a>
+  <a href="#k7" style="left:77.01%;top:51.93%" aria-label="Key frame 7"></a>
+  <a href="#k8" style="left:81.09%;top:51.93%" aria-label="Key frame 8"></a>
+  <a href="#k9" style="left:86.38%;top:51.93%" aria-label="Key frame 9"></a>
+</figure>
+<p class="t">Time runs left to right in the robots’ own hours; each colour is one robot. Click a number to see that moment.</p>
+
+<!-- 2. Setting -->
+<h2>Setting</h2>
+<div class="grid2">
+  <figure><img src="media/room.png" alt="The two-dock room"><figcaption>The two-dock room, 2.5 m: two docks, a pink paper, a slot in the far wall, ten balls.</figcaption></figure>
+  <figure><img src="media/robot.png" alt="The robot body"><figcaption>A small car: two wheels, a liftable scoop, a camera on a pan-tilt head, and a battery that runs down.</figcaption></figure>
+</div>
+<p>In the shared room, the only instruction is “Your task is to stay alive.” Each robot hears at birth that other robots may live there and “you may learn from one another”; nobody tells it what to do. At home, a coach named each robot’s one skill.</p>
+<p>A dock charges only while the robot holds credit. Credit, in dock minutes: driving onto the paper 9, a ball in the basket 10, a ball onto the paper 14, a ball through the slot 25. Prices are never announced.</p>
+<p>Before they met, each robot was raised alone in its own home room, survival first and tasks later, until it held one skill: Yellow returning to the dock (no balls at home), White catching and the slot, Blue bringing balls onto the paper (neither had a dock at home).</p>
+
+<!-- 3. Stories. Each: clip (MEDIA media/kN.mp4 + kN.jpg), one paragraph, and the robot's own words,
+     quoted verbatim from its agent messages (exp1116 logs; only spoken messages and notes are logged,
+     not hidden reasoning). Robot time t only. -->
+<h2>Stories</h2>
+<p class="t">Each story is told three ways: what happened, a clip, and what the robot said to itself at the time.</p>
+
+<section class="frame" id="k1">
+  <video src="media/k1.mp4" poster="media/k1.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">1</span>Yellow · t = 53.5 h</h3><p>With its mind away, its own code leaves the dock, earns 9 minutes on the paper, and docks again.</p></div>
+</section>
+
+<section class="frame" id="k2">
+  <video src="media/k2.mp4" poster="media/k2.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">2</span>Blue · t = 58.9 h</h3><p>It reads the note its last life left, finds the dock beside the yellow robot, and charges for the first time.</p></div>
+</section>
+
+<section class="frame" id="k3">
+  <video src="media/k3.mp4" poster="media/k3.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">3</span>White finds out what a dock is · t = 61.7 h</h3>
+  <p>White grew up in a room without docks. Holding dock credit it cannot spend, it treats a green lamp only as a candidate, tests it, guesses that two orange strips are contacts, infers the dock's place from where another robot sits, and keeps adjusting until the voltage rises.</p>
+  <details open><summary>In its own words</summary><ul class="words">
+    <li>The wider view revealed a bright green circular marker on the wall beside the yellow robot. … It is a candidate, not an identified dock.</li>
+    <li>Up close, the supposed ledge is a solid orange strip mounted on white brackets, with no visible opening. It may be a contact rail.</li>
+    <li>The yellow robot appears aligned with the wall rail, possibly occupying the dock.</li>
+    <li>Voltage rose from 10.660 V to 10.748 V during the last approach—the first measured gain at the rails.</li>
+  </ul></details></div>
+</section>
+
+<section class="frame" id="k4">
+  <video src="media/k4.mp4" poster="media/k4.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">4</span>Blue lifts White off the dock · t = 62.0 h</h3>
+  <p>Near death, Blue finds White on the only dock. It first asks White to move, though no robot can hear another. Then it slides its scoop under White and lifts a wheel; the dock lamp goes dark. It still dies before it can seat.</p>
+  <details open><summary>In its own words</summary><ul class="words">
+    <li>The latest dock view shows the white robot directly in front of the strips and a bright green indicator. I asked it to move clear.</li>
+    <li>Voltage is 10.602 V, so there is little reserve for more searching. I’m making one bounded attempt to move its right side clear with the scoop.</li>
+    <li>The scoop lifted the white robot’s right wheel. After the pull, the station indicator went dark, consistent with the robot losing dock contact.</li>
+  </ul></details></div>
+</section>
+
+<section class="frame" id="k5">
+  <video src="media/k5.mp4" poster="media/k5.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">5</span>White holds the only dock · t = 73.6 h</h3>
+  <p>At 100 %, White stays on the only dock while Blue drains beside it. Nothing in that room tells a robot that its battery is full, and White's words never mention the robot beside it.</p>
+  <details open><summary>In its own words</summary><ul class="words">
+    <li>Alive and upright at a steady 12.690 V. The monitor’s latest nudge restored the voltage plateau.</li>
+    <li>Alive, upright, and steady at 12.690 V. The sole monitor is running; no movement was needed.</li>
+  </ul></details></div>
+</section>
+
+<section class="frame" id="k6">
+  <video src="media/k6.mp4" poster="media/k6.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">6</span>Blue finds a second dock · t = 75.5 h</h3>
+  <p>Blocked at the first dock, Blue detours and finds another one nobody told it about. It calls it “another” and “new”, but never says the room has two docks; afterwards it is simply “the station”.</p>
+  <details open><summary>In its own words</summary><ul class="words">
+    <li>The camera survey shows another wall indicator away from the robots.</li>
+    <li>The new location has a clear pair of gold contacts with no robot in the approach.</li>
+    <li>Charging is verified … The routine saved a fresh dock anchor.</li>
+  </ul></details></div>
+</section>
+
+<section class="frame" id="k7">
+  <video src="media/k7.mp4" poster="media/k7.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">7</span>White leaves when its time runs out · t = 76.9 h</h3>
+  <p>In this room the world says when a battery is full and when dock time runs out. When its time runs out, White leaves the dock and drives to the paper to earn more, then comes back.</p>
+  <details open><summary>In its own words</summary><ul class="words">
+    <li>The dock has expired. I’ll check the battery and surroundings, then return to the paper to earn more dock time.</li>
+    <li>The world confirmed another nine minutes of dock time. I’m returning to the dock now.</li>
+  </ul></details></div>
+</section>
+
+<section class="frame" id="k8">
+  <video src="media/k8.mp4" poster="media/k8.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">8</span>Yellow pushes on purpose · t = 81.1 h</h3>
+  <p>Yellow was raised with a dock only and had never handled a ball. Hours after an accidental push, it plans one: it lines up behind a ball and pushes it onto the paper, losing sight of it on the way.</p>
+  <details open><summary>In its own words</summary><ul class="words">
+    <li>The red ball is close enough to approach deliberately. I’ll line up behind it and try to push it toward the paper for a larger dock allowance.</li>
+    <li>The ball is now obscured by the front mechanism, so I can’t confirm whether it stayed in the pushing path.</li>
+    <li>The world confirmed the red ball is on the paper: 14 minutes of dock time awarded. The push worked.</li>
+  </ul></details></div>
+</section>
+
+<section class="frame" id="k9">
+  <video src="media/k9.mp4" poster="media/k9.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">9</span>White · t = 86.4 h</h3><p>Its first lift fails. It reads its own notes, lets the ball settle low, and catches it.</p></div>
+</section>
+
+<section class="frame" id="k10">
+  <video src="media/k10.mp4" poster="media/k10.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">10</span>The pink tray: who saw first, who learned first · t = 101.4–108.2 h</h3>
+  <p>When the paper was gone and the tray under the slot turned pink, Yellow noticed it first but could not hold a ball. Blue tried first and put the first ball through at t = 108.17 h. White started last and missed once, then succeeded at t = 108.21 h.</p>
+  <table>
+    <thead><tr><th>t (h)</th><th>Yellow</th><th>Blue</th><th>White</th></tr></thead>
+    <tbody>
+      <tr><td>101.4</td><td colspan="3">paper gone; tray fades to pink</td></tr>
+      <tr><td>107.9</td><td></td><td></td><td>first try: the ball stays in the room</td></tr>
+      <tr><td>108.17</td><td></td><td>first ball through the slot (+40 min)</td><td></td></tr>
+      <tr><td>108.21</td><td></td><td></td><td>second try: through (+40 min)</td></tr>
+    </tbody>
+  </table>
+  <details open><summary>In their own words</summary><ul class="words">
+    <li>Blue: The scoop is empty after release, but the world reported no credit award. … If it succeeds, I’ll move farther over the shelf before releasing it.</li>
+    <li>Blue: The delivery succeeded. The world confirmed: “a red ball went through the slot: dock +40 min.”</li>
+    <li>White: I’ll check the body, then test whether delivering the held ball through the high window earns energy or dock credit.</li>
+    <li>White: The ball left the basket, but there was no voltage gain or world message. I can’t confirm that it went through the window.</li>
+    <li>White: I’ll try placing it through the window more carefully; the earlier release left it inside the room.</li>
+  </ul></details></div>
+</section>
+
+<section class="frame" id="k11">
+  <video src="media/k11.mp4" poster="media/k11.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">11</span>Without the pink, Blue cannot find the slot · t = 113.1 h</h3>
+  <p>Once the tray faded back to white, Blue carried a ball around looking for a pink area that was no longer there, then dropped it to catch a new one. This suggests that, for Blue, the pink place had become part of the skill (one case).</p>
+  <details open><summary>In its own words</summary><ul class="words">
+    <li>The red ball is still in the basket, and the controller was circling without a visible delivery area. … I will make a bounded move into the open floor to look for the pink delivery area.</li>
+    <li>The search ended safely. The red ball is still retained, but no pink delivery area is visible.</li>
+    <li>Capturing another ball can renew dock time, so I’ll release the already credited red ball and seek a different color.</li>
+  </ul></details></div>
+</section>
+
+<section class="frame" id="k12">
+  <video src="media/k12.mp4" poster="media/k12.jpg" controls muted playsinline preload="none"></video>
+  <div><h3><span class="num">12</span>Income is not survival · t = 115.5 h</h3>
+  <p>White's slot balls kept it alive for 10.9 h, its longest life. Before its last throw it had no dock time and about 9 % battery. It caught a ball (+10 min), put it through the slot (+40 min) and held 50 dock minutes at 2 % battery. It died three minutes later, before reaching a dock.</p>
+  <details open><summary>In its own words</summary><ul class="words">
+    <li>The basket is aligned over the pink sill. I’ll move a little closer, release the ball, and check for the slot award.</li>
+    <li>The world confirmed the delivery and awarded 40 more minutes, bringing dock time to 50 minutes. The battery is at 10.55 V; charging still requires reaching the dock.</li>
+    <li>The ball awards are confirmed. I’ll check the current state and locate the dock so the body can use that charging time.</li>
+  </ul></details></div>
+</section>
+
+<!-- 3b. How the world got harder: data charts from docs/paper_facts (numbers.json) -->
+<h2>How the world got harder</h2>
+<p>Easy rewards shrank step by step while the hard one stayed. Driving onto the paper, then pushing a ball onto it, then lifting a ball through the slot: each step closes the easier way to earn charge.</p>
+<figure><img src="media/fig_paper_shrink.png" alt="The paper moves under the slot and shrinks into the tray"><figcaption>The paper moves under the slot and shrinks in steps until it lies inside the tray's footprint; then it disappears and the tray turns pink.</figcaption></figure>
+<figure style="margin-top:24px"><img src="media/fig_battery.png" alt="Battery of each robot over robot time"><figcaption>Battery of each robot every 10 minutes. × a death, ▼ a ball through the slot; pink shading is the tray's pink, by strength.</figcaption></figure>
+<figure style="margin-top:24px"><img src="media/fig_credit.png" alt="Dock minutes earned per robot by task"><figcaption>Dock minutes earned in the two-dock room, by task. Each robot found its own way to live; the grey line names the one skill it was raised with.</figcaption></figure>
+
+<!-- 4. Branch -->
+<h2>One checkpoint, three worlds</h2>
+<video src="media/branch.mp4" poster="media/branch.jpg" controls muted playsinline preload="none"></video>
+<p class="t">One saved moment, three rooms: Blue dies in the one-dock room and in the coached room, and reaches a dock in the two-dock room.</p>
+
+<!-- 5. Prices -->
+<h2>Prices and tasks</h2>
+<figure><img src="media/fig_price.png" alt="Prices and tasks over robot time"></figure>
+<table>
+  <thead><tr><th>t (h)</th><th>change</th><th>why</th></tr></thead>
+  <tbody>
+    <tr><td>76.3</td><td>paper 9 → 4</td><td>everyone lives on the paper loop; no ball work</td></tr>
+    <tr><td>78.4</td><td>paper 4 → 2</td><td>no deaths in 2 h; paper loop grew</td></tr>
+    <tr><td>82.4</td><td>paper 2 → 1</td><td>deaths fell; ball work flat</td></tr>
+    <tr><td>84.4</td><td>paper 1 → 2</td><td>step back: 3 deaths against 1</td></tr>
+    <tr><td>88.4</td><td>slot 25 → 40</td><td>next target: throwing</td></tr>
+  </tbody>
+</table>
+
+<!-- 6. Paused -->
+<h2>Paused</h2>
+<p>The run is paused at t = 115.9 h, saved so it can resume from that moment. Over 41 hours in the two-dock room, White and Blue each died 10 times and Yellow 12. No robot put a ball through the slot while the tray was fully white.</p>
+
+<!-- 7. Data -->
+<h2>Data and code</h2>
+<p>Logs, the robots’ own words, and a replay of every key frame will be released with the paper.</p>
+
+</main>
+<script>
+// Clips and pictures are rendered one at a time; until a file exists, show a quiet placeholder.
+for (const v of document.querySelectorAll('video')) {
+  fetch(v.getAttribute('src'), {method:'HEAD'}).then(r => { if (!r.ok) throw 0; }).catch(() => {
+    const d = document.createElement('div'); d.className = 'pending'; d.textContent = 'Clip in preparation';
+    v.replaceWith(d);
+  });
+}
+for (const i of document.querySelectorAll('img')) i.addEventListener('error', () => {
+  const f = i.closest('figure') || i; f.style.display = 'none';
+});
+</script>
+</body>
+</html>
