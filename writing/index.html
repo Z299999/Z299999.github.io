@@ -207,6 +207,40 @@
             </div>
             -->
 
+            <div class="entry" id="delay-ibvs">
+              <h3>Delay-Compensated Visual Servoing<a
+                  class="entry__paper"
+                  href="https://delay-ibvs.shzhang.com/" target="_blank"
+                  rel="noreferrer">Project page &rarr;</a></h3>
+              <p class="meta">
+                Robot manipulation &middot; 2026 &middot; with Yuqi Wang &middot;
+                project page at <a href="https://delay-ibvs.shzhang.com/" target="_blank"
+                  rel="noreferrer" style="color: inherit;">delay-ibvs.shzhang.com</a>
+                (login required)
+              </p>
+              <p>
+                A camera on a robot arm sees the world late: by the time an
+                image arrives, the arm has already moved. The arm knows exactly
+                how it moved, since its joint angles are read without delay, so
+                the stale image can be re-projected to where the target would
+                appear now. For a still target this removes the delay from the
+                loop. For a moving target what remains is a prediction problem,
+                and the work asks how far the target&rsquo;s own past motion
+                bounds the error.
+              </p>
+              <figure class="entry__figure">
+                <img class="entry__img" src="/assets/img/research/delay-ibvs-scene.webp"
+                     width="2400" height="690" loading="lazy"
+                     alt="PyBullet simulation: a Panda arm on a checkered floor with its eye-in-hand camera marked; a dashed line runs from the camera to a translucent red plate, labelled what its latest image shows, the target 200 ms ago, beside a solid red plate, labelled where the target is now.">
+                <figcaption>
+                  The arm must keep a moving target centred in its wrist camera,
+                  but each image arrives 200&nbsp;ms late: the camera&rsquo;s latest
+                  image still shows the target where it was (translucent), while
+                  the target has already moved on (solid).
+                </figcaption>
+              </figure>
+            </div>
+
             <div class="entry">
               <h3>ShellChat &mdash; Where Research Comes From<a
                   class="entry__paper"
@@ -292,79 +326,6 @@
             </div>
 
             <div class="entry">
-              <h3>Longview &mdash; An Autonomous Investment Research Society<a
-                  class="entry__paper"
-                  href="https://longview.shzhang.com/"
-                  target="_blank" rel="noreferrer">Open site &rarr;</a></h3>
-              <p class="meta">
-                Multi-agent research system &middot; 2026 &ndash; present &middot;
-                live at longview.shzhang.com (login required)
-              </p>
-              <p>
-                Four persistent identities &mdash; an actor, a critic, a steward
-                and a doctor &mdash; share one world graph and are built to
-                disagree, preserving the disagreement rather than resolving it.
-                They read primary filings rather than prices, and every claim
-                enters the graph as an edge with the document behind it: a
-                thesis is admitted only with the fact that supports it and the
-                filing that would falsify it. The horizon is deliberately long;
-                its only edge is time, not speed. Nothing here is advice, and
-                the system never trades.
-              </p>
-              <figure class="entry__figure">
-                <img class="entry__img" src="/assets/img/research/longview-graph.webp"
-                     width="2400" height="690" loading="lazy"
-                     alt="A close view of the world graph with three unrelated nodes lit across the frame — Qualcomm, US drug pricing policy and OpenAI — each with its labelled edges to neighbours such as Apple, Merck and AMD, over a pale field of the rest of the graph.">
-                <figcaption>
-                  Three unrelated corners lit together &mdash; Qualcomm,
-                  <i>US drug pricing policy</i>, OpenAI &mdash; each with the
-                  edges it carries. Solid edges are evidence-backed, dashed ones
-                  seeded and unverified. Behind them, the rest:
-                  <span class="nowrap">277 nodes</span>,
-                  <span class="nowrap">467 edges</span>.
-                </figcaption>
-              </figure>
-            </div>
-
-            <div class="entry" id="delay-ibvs">
-              <h3>Delay-Compensated Visual Servoing<a
-                  class="entry__paper"
-                  href="https://delay-ibvs.shzhang.com/" target="_blank"
-                  rel="noreferrer">Project page &rarr;</a></h3>
-              <p class="meta">
-                Robot manipulation &middot; 2026 &middot; with Yuqi Wang &middot;
-                project page at <a href="https://delay-ibvs.shzhang.com/" target="_blank"
-                  rel="noreferrer" style="color: inherit;">delay-ibvs.shzhang.com</a>
-                (login required)
-              </p>
-              <p>
-                A camera on a robot arm sees the world late: by the time an
-                image arrives, the arm has already moved. The arm knows exactly
-                how it moved, since its joint angles are read without delay, so
-                the stale image can be re-projected to where the target would
-                appear now. For a still target this removes the delay from the
-                loop. For a moving target what remains is a prediction problem,
-                and the work asks how far the target&rsquo;s own past motion
-                bounds the error. Began as the course project of ECE&nbsp;276C,
-                Robot Manipulation and Control, at UC San Diego (Fall 2026).
-              </p>
-              <figure class="entry__figure">
-                <img class="entry__img" src="/assets/img/research/delay-ibvs-scene.webp"
-                     width="2400" height="690" loading="lazy"
-                     alt="PyBullet simulation: a Panda arm on a checkered floor with its eye-in-hand camera marked; a dashed line runs from the camera to a translucent red plate, labelled what its latest image shows, the target 200 ms ago, beside a solid red plate, labelled where the target is now.">
-                <figcaption>
-                  The arm must keep a moving target centred in its wrist camera,
-                  but each image arrives 200&nbsp;ms late: the camera&rsquo;s latest
-                  image still shows the target where it was (translucent), while
-                  the target has already moved on (solid).
-                </figcaption>
-              </figure>
-            </div>
-
-            
-
-            
-            <div class="entry">
               <h3>Predictor Feedback for an Age-Structured Population Model with Input Delay</h3>
               <p class="meta">
                 With Mamadou Diagne
@@ -402,6 +363,45 @@
                       target="_blank" rel="noreferrer">Read paper &rarr;</a> -->
             </div>
 
+            <div class="entry">
+              <h3>Longview &mdash; An Autonomous Investment Research Society<a
+                  class="entry__paper"
+                  href="https://longview.shzhang.com/"
+                  target="_blank" rel="noreferrer">Open site &rarr;</a></h3>
+              <p class="meta">
+                Multi-agent research system &middot; 2026 &ndash; present &middot;
+                live at longview.shzhang.com (login required)
+              </p>
+              <p>
+                Four persistent identities &mdash; an actor, a critic, a steward
+                and a doctor &mdash; share one world graph and are built to
+                disagree, preserving the disagreement rather than resolving it.
+                They read primary filings rather than prices, and every claim
+                enters the graph as an edge with the document behind it: a
+                thesis is admitted only with the fact that supports it and the
+                filing that would falsify it. The horizon is deliberately long;
+                its only edge is time, not speed. Nothing here is advice, and
+                the system never trades.
+              </p>
+              <figure class="entry__figure">
+                <img class="entry__img" src="/assets/img/research/longview-graph.webp"
+                     width="2400" height="690" loading="lazy"
+                     alt="A close view of the world graph with three unrelated nodes lit across the frame — Qualcomm, US drug pricing policy and OpenAI — each with its labelled edges to neighbours such as Apple, Merck and AMD, over a pale field of the rest of the graph.">
+                <figcaption>
+                  Three unrelated corners lit together &mdash; Qualcomm,
+                  <i>US drug pricing policy</i>, OpenAI &mdash; each with the
+                  edges it carries. Solid edges are evidence-backed, dashed ones
+                  seeded and unverified. Behind them, the rest:
+                  <span class="nowrap">277 nodes</span>,
+                  <span class="nowrap">467 edges</span>.
+                </figcaption>
+              </figure>
+            </div>
+
+
+            
+
+            
             <div class="entry">
               <h3>Random Vortex Method for 2D Incompressible Flows</h3>
               <p class="meta">
