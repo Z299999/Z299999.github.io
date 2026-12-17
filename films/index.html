@@ -326,6 +326,41 @@
               </figure>
             </div>
 
+            <div class="entry" id="delay-ibvs">
+              <h3>Delay-Compensated Visual Servoing<a
+                  class="entry__paper"
+                  href="https://delay-ibvs.shzhang.com/" target="_blank"
+                  rel="noreferrer">Project page &rarr;</a></h3>
+              <p class="meta">
+                Robot manipulation &middot; 2026 &middot; with Yuqi Wang &middot;
+                project page at <a href="https://delay-ibvs.shzhang.com/" target="_blank"
+                  rel="noreferrer" style="color: inherit;">delay-ibvs.shzhang.com</a>
+                (login required)
+              </p>
+              <p>
+                A camera on a robot arm sees the world late: by the time an
+                image arrives, the arm has already moved. The arm knows exactly
+                how it moved, since its joint angles are read without delay, so
+                the stale image can be re-projected to where the target would
+                appear now. For a still target this removes the delay from the
+                loop. For a moving target what remains is a prediction problem,
+                and the work asks how far the target&rsquo;s own past motion
+                bounds the error. Began as the course project of ECE&nbsp;276C,
+                Robot Manipulation and Control, at UC San Diego (Fall 2026).
+              </p>
+              <figure class="entry__figure">
+                <img class="entry__img" src="/assets/img/research/delay-ibvs-scene.webp"
+                     width="2400" height="690" loading="lazy"
+                     alt="PyBullet simulation: a Panda arm on a checkered floor with its eye-in-hand camera marked; a dashed line runs from the camera to a translucent red plate, labelled what its latest image shows, the target 200 ms ago, beside a solid red plate, labelled where the target is now.">
+                <figcaption>
+                  The arm must keep a moving target centred in its wrist camera,
+                  but each image arrives 200&nbsp;ms late: the camera&rsquo;s latest
+                  image still shows the target where it was (translucent), while
+                  the target has already moved on (solid).
+                </figcaption>
+              </figure>
+            </div>
+
             
 
             
