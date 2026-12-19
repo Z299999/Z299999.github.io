@@ -115,18 +115,6 @@ img {
   text-decoration: underline;
 }
 
-.sidebar__links {
-  margin-top: 1.4rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.85rem;
-}
-
-.sidebar__links a {
-  display: block;
-  padding: 0.15rem 0;
-}
-
 /* ---- Right content ---- */
 
 .content {
